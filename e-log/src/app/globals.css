@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+:root {
+  /* Nordic Natural Theme Variables */
+  --nordic-beige: #FDFBF7; /* 非常に明るいベージュ、背景用 */
+  --nordic-sand: #F5E6D3;  /* 少し濃いベージュ、UI要素用 */
+  --nordic-roasted: #4A3728; /* 深煎りコーヒー色、テキスト・アクセント用 */
+  --nordic-white: #FFFFFF;
+  --nordic-accent: #D2691E; /* コーヒー抽出の温かみを表すアクセントカラー */
+  --nordic-muted: #A69B8F;  /* 控えめなグレー、補助テキスト用 */
+
+  --background: var(--nordic-beige);
+  --foreground: var(--nordic-roasted);
+}
+
+@theme inline {
+  --color-nordic-beige: var(--nordic-beige);
+  --color-nordic-sand: var(--nordic-sand);
+  --color-nordic-roasted: var(--nordic-roasted);
+  --color-nordic-white: var(--nordic-white);
+  --color-nordic-accent: var(--nordic-accent);
+  --color-nordic-muted: var(--nordic-muted);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* サム・ゾーン（親指領域）での操作性を向上させるためのユーティリティ */
+@layer utilities {
+  .thumb-safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 24px);
+  }
+}
